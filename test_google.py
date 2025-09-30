@@ -27,7 +27,7 @@ pwd_input.send_keys("Test@1234")
 driver.find_element(By.XPATH, "/html/body/main/section/div/div/div/div[2]/div/div[2]/form/div/div[4]/button").click()
 
 # Step 5: Wait for Add Pet button
-wait = WebDriverWait(driver, 20)
+wait = WebDriverWait(driver,30)
 
 btn = wait.until(EC.presence_of_element_located((By.XPATH, "//button[contains(normalize-space(.), 'Add Pet')]")))
 try:
@@ -111,6 +111,8 @@ try:
 except Exception:
     # Fallback: JS click
     driver.execute_script("arguments[0].click();", btn)
+
+    WebDriverWait(driver, 30)
 
 print("✅ Automation finished successfully!")
 
