@@ -42,3 +42,15 @@ wait = WebDriverWait(driver, 20)
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "name")))
 name_input.send_keys("Tuffy4")
 time.sleep(8)
+
+file_input = driver.find_element(By.ID, "image")  # replace with the actual element's ID or XPath
+#image_path = "/Users/hb/Pictures/1758278788058.png"  # Replace with your file path
+#image_path = os.path.abspath(image_path)  # Convert to absolute path
+
+# 5. Send the file path to the input
+# 4. Send file path directly
+file_input.send_keys("/Users/hb/Downloads/1758278788058.png")  # absolute path of the file
+
+# Optional: wait and close
+time.sleep(5)
+driver.quit()

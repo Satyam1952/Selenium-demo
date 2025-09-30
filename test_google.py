@@ -22,6 +22,9 @@ email_input.send_keys("satyam.singh+2@hiddenbrains.in")
 pwd_input = driver.find_element(By.NAME, "password")
 pwd_input.send_keys("Test@1234")
 
+print("✅ Logged in successfully!")
+
+
 # Step 4: Click Sign in button
 #driver.find_element(By.XPATH, "//button[contains(normalize-space(.), 'Sign in')]").click()
 driver.find_element(By.XPATH, "/html/body/main/section/div/div/div/div[2]/div/div[2]/form/div/div[4]/button").click()
@@ -63,7 +66,11 @@ for radio in radios:
         radio.click()
         break
 
-# Step 10: Click "Save and Continue" button
+#Step 11: Upload Image
+file_input = driver.find_element(By.ID, "image")  # replace with the file input element
+file_input.send_keys("/Users/hb/Downloads/tuffy.jpeg") 
+
+# Step 12: Click "Save and Continue" button
 
 btn = wait.until(EC.presence_of_element_located((By.XPATH, "//button[contains(normalize-space(.), 'Save and Continue')]")))
 try:
@@ -73,37 +80,40 @@ except Exception:
     # Fallback: JS click
     driver.execute_script("arguments[0].click();", btn)
 
-# Step 11: Complete Pet Details
+    print("Pet Created successfully!")
+
+
+# Step 13: Complete Pet Details
 wait = WebDriverWait(driver, 30)
 
-#Step 12: Enter "Coat/Fur Color" field
+#Step 14: Enter "Coat/Fur Color" field
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "color")))
 name_input.send_keys("Blue")
 
-#Step 13: Enter "Coat" field
+#Step 15: Enter "Coat" field
 wait = WebDriverWait(driver, 10)
 
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "coat")))
 name_input.send_keys("brownish")
 
-#Step 14: Enter "Eye Color" field
+#Step 16: Enter "Eye Color" field
 wait = WebDriverWait(driver, 10)
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "eyeColor")))
 name_input.send_keys("Black")
 
-#Step 15: Enter "Weight" field
+#Step 17: Enter "Weight" field
 wait = WebDriverWait(driver, 10)
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "weight")))
 name_input.send_keys("34kg")
 
-#Step 16: Enter "Distinct Features" field
+#Step 18: Enter "Distinct Features" field
 wait = WebDriverWait(driver, 10)
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "distinctFeatures")))
 name_input.send_keys("like to be clean")
 
-#Step 17: Click "Save Profile" button
-wait = WebDriverWait(driver, 50)
-
+#Step 19: Click "Save Profile" button
+#wait = WebDriverWait(driver, 50)
+time.sleep(25)
 btn = wait.until(EC.presence_of_element_located((By.XPATH, "//button[contains(normalize-space(.), 'Save Profile')]")))
 try:
     wait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "button.bg-\\[\\#00000041\\].fixed")))
@@ -113,6 +123,8 @@ except Exception:
     driver.execute_script("arguments[0].click();", btn)
 
     WebDriverWait(driver, 30)
+    print("Complete Pet Details Adeded successfully!")
+
 
 print("✅ Automation finished successfully!")
 
