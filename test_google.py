@@ -69,6 +69,7 @@ for radio in radios:
 #Step 11: Upload Image
 file_input = driver.find_element(By.ID, "image")  # replace with the file input element
 file_input.send_keys("/Users/hb/Downloads/tuffy.jpeg") 
+time.sleep(2)
 
 # Step 12: Click "Save and Continue" button
 
