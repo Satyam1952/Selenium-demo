@@ -43,7 +43,7 @@ except Exception:
 #Step 6: Enter "name" field
 wait = WebDriverWait(driver, 20)
 name_input = wait.until(EC.visibility_of_element_located((By.NAME, "name")))
-name_input.send_keys("Tuffy4")
+name_input.send_keys("Tuffy2")
 time.sleep(8)
 
 #Step 7: Select Pet Breed
@@ -114,7 +114,7 @@ name_input.send_keys("like to be clean")
 
 #Step 19: Click "Save Profile" button
 #wait = WebDriverWait(driver, 50)
-time.sleep(25)
+time.sleep(10)
 btn = wait.until(EC.presence_of_element_located((By.XPATH, "//button[contains(normalize-space(.), 'Save Profile')]")))
 try:
     wait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "button.bg-\\[\\#00000041\\].fixed")))
@@ -123,10 +123,16 @@ except Exception:
     # Fallback: JS click
     driver.execute_script("arguments[0].click();", btn)
 
-    WebDriverWait(driver, 30)
-    print("Complete Pet Details Adeded successfully!")
+#time.sleep(50)
+print("Complete Pet Details Adeded successfully!")
+
+time.sleep(20)
+name_input = wait.until(EC.visibility_of_element_located(
+    (By.XPATH, "//input[@placeholder='Search by Pet Name']")
+))
+name_input.send_keys("tuffy2")
 
 
 print("✅ Automation finished successfully!")
 
-driver.quit()
+#driver.quit()

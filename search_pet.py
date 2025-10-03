@@ -12,7 +12,7 @@ driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 wait = WebDriverWait(driver, 20)
 
 # Step 1: Open URL
-driver.get("https://staging.therileyrooway.net/add-pet")
+driver.get("https://dev.d2w9fns0u64a81.amplifyapp.com/sign-in")
 # To maximize the window
 driver.maximize_window()
 
@@ -20,34 +20,17 @@ driver.maximize_window()
 email_input = wait.until(EC.visibility_of_element_located((By.NAME, "email")))
 email_input.send_keys("satyam.singh+2@hiddenbrains.in")
 pwd_input = driver.find_element(By.NAME, "password")
-pwd_input.send_keys("Test@1234")
-
+pwd_input.send_keys("Test@123")
+wait = WebDriverWait(driver,30)
 # Step 4: Click Sign in button
 #driver.find_element(By.XPATH, "//button[contains(normalize-space(.), 'Sign in')]").click()
 driver.find_element(By.XPATH, "/html/body/main/section/div/div/div/div[2]/div/div[2]/form/div/div[4]/button").click()
 
-# Step 5: Wait for Add Pet button
-wait = WebDriverWait(driver,30)
-
-btn = wait.until(EC.presence_of_element_located((By.XPATH, "//button[contains(normalize-space(.), 'Add Pet')]")))
-try:
-    wait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "button.bg-\\[\\#00000041\\].fixed")))
-    wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(normalize-space(.), 'Add Pet')]"))).click()
-except Exception:
-    # Fallback: JS click
-    driver.execute_script("arguments[0].click();", btn)
-
-#Step 6: Enter "name" field
 wait = WebDriverWait(driver, 20)
-name_input = wait.until(EC.visibility_of_element_located((By.NAME, "name")))
-name_input.send_keys("Tuffy4")
-time.sleep(8)
+name_input = wait.until(EC.visibility_of_element_located(
+    (By.XPATH, "//input[@placeholder='Search by Pet Name']")
+))
+name_input.send_keys("Mira")
 
-file_input = driver.find_element(By.ID, "image")  # replace with the file input element
-
-# Step 7. Send file path directly
-file_input.send_keys("/Users/hb/Downloads/1758278788058.png")  # absolute path of the file
-
-# Optional: wait and close
 time.sleep(5)
 driver.quit()
